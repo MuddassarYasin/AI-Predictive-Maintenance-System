@@ -1,0 +1,62 @@
+{
+  "feature_order": [
+    "vibration_rms",
+    "temperature_motor",
+    "current_phase_avg",
+    "pressure_level",
+    "rpm",
+    "ambient_temp",
+    "hours_since_maintenance",
+    "machine_type",
+    "operating_mode"
+  ],
+  "features": {
+    "vibration_rms": {
+      "kind": "number",
+      "default": 1.28
+    },
+    "temperature_motor": {
+      "kind": "number",
+      "default": 50.49
+    },
+    "current_phase_avg": {
+      "kind": "number",
+      "default": 6.49
+    },
+    "pressure_level": {
+      "kind": "number",
+      "default": 46.2
+    },
+    "rpm": {
+      "kind": "number",
+      "default": 853.8
+    },
+    "ambient_temp": {
+      "kind": "number",
+      "default": 13.0
+    },
+    "hours_since_maintenance": {
+      "kind": "number",
+      "default": 137.005
+    },
+    "machine_type": {
+      "kind": "category",
+      "choices": [
+        "CNC",
+        "Compressor",
+        "Pump",
+        "Robotic Arm"
+      ],
+      "default": "Pump"
+    },
+    "operating_mode": {
+      "kind": "category",
+      "choices": [
+        "idle",
+        "normal",
+        "peak"
+      ],
+      "default": "normal"
+    }
+  }
+}
