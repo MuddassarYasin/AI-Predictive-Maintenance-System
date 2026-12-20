@@ -160,31 +160,27 @@ with right:
 
             feature_names = preprocessor.get_feature_names_out()
 
-            node_ids = classifier.decision_path(
-                transformed
-            ).indices
-
+            path_nodes = set(classifier.decision_path(transformed).indices)
+            tree = classifier.tree_
             rules = []
+            node_id = 0
 
-            for node_id in node_ids:
+            while tree.children_left[node_id] != tree.children_right[node_id]:
+                feature_index = tree.feature[node_id]
+                split_value = tree.threshold[node_id]
+                actual_value = float(np.float32(row_values[feature_index]))
+                left_child = tree.children_left[node_id]
 
-                feature_index = classifier.tree_.feature[node_id]
-
-                if feature_index < 0:
-                    continue
-
-                split_value = classifier.tree_.threshold[node_id]
-                actual_value = float(row_values[feature_index])
-
-                operator = (
-                    "<=" if actual_value <= split_value else ">"
-                )
+                if left_child in path_nodes:
+                    operator = "<="
+                    node_id = left_child
+                else:
+                    operator = ">"
+                    node_id = tree.children_right[node_id]
 
                 name = feature_names[feature_index]
-
                 rules.append(
-                    f"{name}: {actual_value:.3f} "
-                    f"{operator} {split_value:.3f}"
+                    f"{name}: {actual_value!r} {operator} {float(split_value)!r}"
                 )
 
             st.write(
